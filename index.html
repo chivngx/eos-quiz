@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+  <title>EOS - Multiple Choices</title>
+  <meta name="description" content="Phần mềm ôn tập trắc nghiệm giao diện NEW EOS Ver.2 (Multiple Choices).">
+  <meta name="theme-color" content="#00754a">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="eos-window" id="eosAppWindow">
+    <!-- Authentic Minimal EOS Window Title Bar -->
+    <div class="eos-titlebar">
+      <span class="eos-titlebar-text">EOS</span>
+      <div class="eos-titlebar-actions">
+        <button id="fullscreenBtn" class="eos-win-btn" type="button" title="Toàn màn hình" aria-label="Toàn màn hình">
+          <svg class="icon-fs-enter" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="4" width="16" height="16"></rect></svg>
+          <svg class="icon-fs-exit" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="display:none;"><polyline points="4 14 10 14 10 20"></polyline><polyline points="20 10 14 10 14 4"></polyline></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- EOS Ver.2 Top 4-Block Header (Matches Page 6 Screenshot) -->
+    <header class="eos-header">
+      <!-- Block 1: Exam Code, Progress, Open Code / Show Question -->
+      <div class="eos-header-info">
+        <div class="eos-info-line eos-info-examcode">
+          <label class="eos-info-bold" for="subjectSelect">Exam Code:</label>
+          <select id="subjectSelect" class="eos-select eos-select-subject"></select>
+        </div>
+        <div class="eos-info-subline">
+          <span>Questions: <span id="headerTotalQuestions">0</span></span>
+          <span class="eos-dot-sep">•</span>
+          <span>Done: <span id="statAnswered">0/0</span></span>
+          <span class="eos-dot-sep">•</span>
+          <span class="eos-text-green">Đúng: <span id="statCorrect">0</span></span>
+          <span class="eos-dot-sep">•</span>
+          <span class="eos-text-red">Sai: <span id="statWrong">0</span></span>
+        </div>
+        <div class="eos-open-row">
+          <label class="eos-open-bold" for="jumpQuestionInput">Question:</label>
+          <input id="jumpQuestionInput" class="eos-code-input" type="number" min="1" placeholder="Số câu" aria-label="Nhập số câu">
+          <button id="jumpQuestionBtn" class="eos-winform-btn" type="button">Show Question</button>
+        </div>
+      </div>
+
+      <!-- Block 2: Size / UI / Font Controls -->
+      <div class="eos-display-controls" aria-label="Tùy chỉnh cỡ chữ và phông chữ">
+        <div class="eos-ctrl-row">
+          <span class="eos-ctrl-name">Size</span>
+          <button id="sizeDecBtn" class="eos-ctrl-sym" type="button" aria-label="Giảm cỡ chữ đề">&minus;</button>
+          <span id="sizeValue" class="eos-ctrl-val">16</span>
+          <button id="sizeIncBtn" class="eos-ctrl-sym" type="button" aria-label="Tăng cỡ chữ đề">+</button>
+          <button id="sizeResetBtn" class="eos-winform-btn eos-btn-xs" type="button">Reset</button>
+        </div>
+        <div class="eos-ctrl-row">
+          <span class="eos-ctrl-name">UI</span>
+          <button id="uiDecBtn" class="eos-ctrl-sym" type="button" aria-label="Giảm cỡ chữ giao diện">&minus;</button>
+          <span id="uiValue" class="eos-ctrl-val">14</span>
+          <button id="uiIncBtn" class="eos-ctrl-sym" type="button" aria-label="Tăng cỡ chữ giao diện">+</button>
+          <button id="uiResetBtn" class="eos-winform-btn eos-btn-xs" type="button">Reset</button>
+        </div>
+        <div class="eos-ctrl-row">
+          <label class="eos-ctrl-name" for="fontSelect">Font</label>
+          <select id="fontSelect" class="eos-select eos-font-select">
+            <option value="default">Default</option>
+            <option value="arial">Arial</option>
+            <option value="serif">Times New Roman</option>
+            <option value="mono">Consolas</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Block 3: Green Timer Box + Save Status -->
+      <div class="eos-timer-block">
+        <div class="eos-timer-card">
+          <span class="eos-timer-caption">Time Elapsed:</span>
+          <span class="eos-timer-digits" id="timerDigits">00:00:00</span>
+        </div>
+        <div class="eos-save-status" id="headerSaveStatus">No changes yet</div>
+      </div>
+
+      <!-- Block 4: Student Guide Card -->
+      <aside class="eos-guide-card" aria-label="Student Guide">
+        <div class="eos-guide-title">Student Guide</div>
+        <div class="eos-guide-body">
+          <div>• <strong>1–4 / A–D</strong>: Chọn đáp án • <strong>Enter</strong>: Xác nhận / Tiếp</div>
+          <div>• <strong>&larr; / &rarr;</strong>: Prev / Next • <strong>G</strong>: Danh sách • <strong>S</strong>: Lưu câu</div>
+        </div>
+      </aside>
+    </header>
+
+    <!-- Single Authentic EOS Tab Strip + Compact Practice Utilities -->
+    <div class="eos-main-outer">
+      <div class="eos-tabs-strip">
+        <div class="eos-tabs-left">
+          <span class="eos-tab-active">Multiple Choices</span>
+        </div>
+        <div class="eos-tabs-tools">
+          <label class="eos-tool-label" for="practiceFilterSelect">Lọc:</label>
+          <select id="practiceFilterSelect" class="eos-select eos-select-sm">
+            <option value="all">Tất cả</option>
+            <option value="unanswered">Chưa làm</option>
+            <option value="mistakes">Câu sai</option>
+            <option value="saved">Đã lưu ★</option>
+          </select>
+          <label class="eos-inline-check" title="Tráo ngẫu nhiên thứ tự câu hỏi">
+            <input type="checkbox" id="shuffleQuestionsToggle">
+            <span>Tráo câu</span>
+          </label>
+          <label class="eos-inline-check" title="Đảo ngẫu nhiên vị trí các đáp án">
+            <input type="checkbox" id="shuffleOptionsToggle">
+            <span>Đảo đáp án</span>
+          </label>
+          <label class="eos-inline-check" title="Tự chuyển câu sau khi trả lời (1.5s đúng / 3s sai)">
+            <input type="checkbox" id="autoNextToggle" checked>
+            <span>Tự chuyển câu</span>
+          </label>
+          <button id="openGridBtn" class="eos-winform-btn eos-btn-xs" type="button" title="Danh sách câu hỏi (Phím G)">
+            Bảng câu (<span id="gridProgressBadge">0/0</span>)
+          </button>
+          <button id="openResetDialogBtn" class="eos-winform-btn eos-btn-xs" type="button" title="Đặt lại dữ liệu">Đặt lại</button>
+        </div>
+      </div>
+
+      <!-- Bordered EOS Question Workspace Panel (2 Columns like Page 6) -->
+      <main class="eos-workspace" id="eosWorkspace">
+        <!-- Left Column: Flat EOS Answer Panel (Question 1/408, Answer, plain A/B/C/D checkboxes, Prev/Next) -->
+        <section class="eos-left-pane" aria-label="Bảng chọn đáp án">
+          <div class="eos-left-top">
+            <div class="eos-q-header-line">
+              <div class="eos-q-counter" id="questionCounter">Question 1/408</div>
+              <button id="bookmarkBtn" class="eos-star-btn" type="button" title="Lưu câu hỏi (Phím S)" aria-label="Lưu câu hỏi">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+              </button>
+            </div>
+
+            <div class="eos-answer-heading">Answer</div>
+
+            <div class="eos-checkbox-list" id="answerCheckboxes" role="group" aria-label="Chọn đáp án">
+              <!-- Plain EOS checkboxes A, B, C, D rendered by JS -->
+            </div>
+
+            <button id="checkMultiBtn" class="eos-winform-btn eos-check-btn" type="button" style="display:none;" disabled>
+              Check Answer
+            </button>
+
+            <div id="practiceFeedbackBox" class="eos-feedback-line" style="display:none;" role="status" aria-live="polite"></div>
+
+            <div class="eos-mini-actions" id="practiceMiniActions">
+              <button id="retryQuestionBtn" class="eos-link-btn" type="button">Làm lại câu</button>
+              <span class="eos-dot-sep">•</span>
+              <button id="peekAnswerBtn" class="eos-link-btn" type="button">Xem đáp án</button>
+            </div>
+          </div>
+
+          <div class="eos-nav-row">
+            <button id="prevQuestionBtn" class="eos-winform-btn" type="button">Prev Question</button>
+            <button id="nextQuestionBtn" class="eos-winform-btn" type="button">Next Question</button>
+          </div>
+        </section>
+
+        <!-- Right Column: Clean White EOS Question & Option Document Viewer -->
+        <section class="eos-right-pane" aria-label="Nội dung câu hỏi và đáp án">
+          <div class="eos-zoom-bar">
+            <span class="eos-zoom-label">Zoom</span>
+            <button id="zoomOutBtn" class="eos-zoom-link" type="button">Zoom Out</button>
+            <button id="zoomFitBtn" class="eos-zoom-link" type="button">Fit</button>
+            <button id="zoomInBtn" class="eos-zoom-link" type="button">Zoom In</button>
+            <button id="zoomRealBtn" class="eos-zoom-link" type="button">Real size</button>
+            <span class="eos-zoom-pct" id="zoomPctLabel">100%</span>
+          </div>
+
+          <div class="eos-document-scroll" id="eosDocumentScroll">
+            <article class="eos-question-sheet" id="questionSheet">
+              <div class="eos-sheet-question" id="sheetQuestionText">Đang tải câu hỏi...</div>
+              <div class="eos-sheet-options" id="sheetOptionsList">
+                <!-- Clean plain EOS options A., B., C., D. rendered by JS -->
+              </div>
+              <div class="eos-explanation-box" id="sheetExplanationBox" style="display:none;" aria-live="polite"></div>
+            </article>
+          </div>
+        </section>
+      </main>
+
+      <!-- Result Summary View (Shown after clicking Finish (Submit) & confirming) -->
+      <section class="eos-result-view" id="eosResultView" style="display:none;" aria-label="Tổng kết kết quả ôn tập">
+        <div class="eos-submitted-banner">
+          <div class="eos-submitted-banner-main">
+            <strong>The exam has been submitted.</strong>
+            <span>Tổng kết kết quả ôn tập và rà soát lại các câu đã làm bên dưới.</span>
+          </div>
+          <div class="eos-result-banner-actions">
+            <button id="resultRestartBtn" class="eos-winform-btn" type="button">Đặt lại từ đầu</button>
+            <button id="resultBackBtn" class="eos-btn-finish eos-btn-finish-sm" type="button">Quay lại ôn tập</button>
+          </div>
+        </div>
+
+        <div class="eos-result-summary-grid">
+          <div class="eos-result-stat-card">
+            <div class="eos-result-stat-label">Điểm (thang 10)</div>
+            <div class="eos-result-stat-value eos-text-green" id="resultScore10">0.0</div>
+          </div>
+          <div class="eos-result-stat-card">
+            <div class="eos-result-stat-label">Số câu đúng</div>
+            <div class="eos-result-stat-value" id="resultCorrectFrac">0 / 0</div>
+          </div>
+          <div class="eos-result-stat-card">
+            <div class="eos-result-stat-label">Tỷ lệ chính xác</div>
+            <div class="eos-result-stat-value" id="resultAccuracyPct">0%</div>
+          </div>
+          <div class="eos-result-stat-card">
+            <div class="eos-result-stat-label">Thời gian ôn tập</div>
+            <div class="eos-result-stat-value" id="resultDuration">00:00:00</div>
+          </div>
+        </div>
+
+        <div class="eos-result-filter-bar">
+          <span class="eos-result-filter-label">Lọc:</span>
+          <button class="eos-filter-chip active" type="button" data-res-filter="all">Tất cả (<span id="resCountAll">0</span>)</button>
+          <button class="eos-filter-chip" type="button" data-res-filter="wrong">Câu sai (<span id="resCountWrong">0</span>)</button>
+          <button class="eos-filter-chip" type="button" data-res-filter="correct">Câu đúng (<span id="resCountCorrect">0</span>)</button>
+          <button class="eos-filter-chip" type="button" data-res-filter="blank">Chưa làm (<span id="resCountBlank">0</span>)</button>
+        </div>
+
+        <div class="eos-result-review-list" id="resultReviewList"></div>
+      </section>
+    </div>
+
+    <!-- Bottom EOS Footer Bar (Page 6) -->
+    <footer class="eos-footer">
+      <div class="eos-footer-left" id="footerSaveStatus">No changes yet</div>
+      <div class="eos-footer-right">
+        <button id="finishSubmitBtn" class="eos-btn-finish" type="button">Finish (Submit)</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- DIALOG: FINISH / SUMMARY CONFIRMATION (PAGE 7)            -->
+  <!-- ========================================================= -->
+  <dialog id="finishExamDialog" class="eos-dialog" aria-labelledby="finishDialogTitle">
+    <div class="eos-dialog-box eos-dialog-sm">
+      <div class="eos-dialog-header">
+        <h1 id="finishDialogTitle">Finish the exam</h1>
+        <button id="closeFinishDialogBtn" class="eos-dialog-close" type="button" aria-label="Đóng">&times;</button>
+      </div>
+      <div class="eos-dialog-body">
+        <p class="eos-finish-blank-msg" id="finishBlankMessage">0 question(s) are still blank.</p>
+        <p class="eos-finish-sub-msg">Xem tổng kết điểm số và rà soát lại tất cả câu đúng / sai.</p>
+        <label class="eos-finish-confirm-row">
+          <input type="checkbox" id="finishConfirmCheckbox">
+          <span>
+            <strong>I confirm to finish and view my summary.</strong><br>
+            <small>Tôi xác nhận kết thúc và xem bảng tổng kết kết quả.</small>
+          </span>
+        </label>
+      </div>
+      <div class="eos-dialog-footer">
+        <button id="finishBackBtn" class="eos-winform-btn" type="button" autofocus>Back</button>
+        <button id="finishConfirmBtn" class="eos-btn-finish eos-btn-finish-sm" type="button" disabled>Finish (Submit)</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ========================================================= -->
+  <!-- DIALOG: QUESTION NAVIGATOR MATRIX                         -->
+  <!-- ========================================================= -->
+  <dialog id="questionGridDialog" class="eos-dialog" closedby="any" aria-labelledby="gridDialogTitle">
+    <div class="eos-dialog-box eos-dialog-lg">
+      <div class="eos-dialog-header">
+        <h1 id="gridDialogTitle">Bảng câu hỏi</h1>
+        <button id="closeGridDialogBtn" class="eos-dialog-close" type="button" aria-label="Đóng">&times;</button>
+      </div>
+      <div class="eos-grid-legend">
+        <span class="eos-legend-item"><i class="eos-legend-dot"></i> Chưa làm</span>
+        <span class="eos-legend-item"><i class="eos-legend-dot dot-correct"></i> Đúng</span>
+        <span class="eos-legend-item"><i class="eos-legend-dot dot-wrong"></i> Sai</span>
+        <span class="eos-legend-item"><i class="eos-legend-dot dot-flagged"></i> Đã lưu ★</span>
+        <span class="eos-legend-item"><i class="eos-legend-dot dot-current"></i> Đang xem</span>
+      </div>
+      <div class="eos-dialog-body eos-grid-scroll">
+        <div class="eos-question-grid" id="questionGridContainer"></div>
+      </div>
+      <div class="eos-dialog-footer">
+        <button id="jumpFirstUnansweredBtn" class="eos-winform-btn" type="button">Tới câu chưa làm đầu tiên</button>
+        <button id="closeGridFooterBtn" class="eos-btn-finish eos-btn-finish-sm" type="button">Đóng</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ========================================================= -->
+  <!-- DIALOG: RESET PRACTICE DATA                               -->
+  <!-- ========================================================= -->
+  <dialog id="resetDataDialog" class="eos-dialog" closedby="any" aria-labelledby="resetDialogTitle">
+    <div class="eos-dialog-box eos-dialog-sm">
+      <div class="eos-dialog-header">
+        <h1 id="resetDialogTitle">Đặt lại dữ liệu ôn tập</h1>
+        <button id="closeResetDialogBtn" class="eos-dialog-close" type="button" aria-label="Đóng">&times;</button>
+      </div>
+      <div class="eos-dialog-body eos-reset-list">
+        <div class="eos-reset-item">
+          <div>
+            <strong>Đặt lại tiến độ làm bài</strong>
+            <p>Xóa lịch sử đã chọn của môn hiện tại để làm lại từ câu 1.</p>
+          </div>
+          <button id="resetPracticeBtn" class="eos-winform-btn" type="button">Xóa tiến độ</button>
+        </div>
+        <div class="eos-reset-item">
+          <div>
+            <strong>Xóa danh sách câu sai</strong>
+            <p>Đưa mục lọc Câu sai về 0.</p>
+          </div>
+          <button id="resetMistakesBtn" class="eos-winform-btn" type="button">Xóa câu sai</button>
+        </div>
+        <div class="eos-reset-item">
+          <div>
+            <strong>Xóa danh sách câu đã lưu ★</strong>
+            <p>Bỏ toàn bộ đánh dấu sao của môn hiện tại.</p>
+          </div>
+          <button id="resetBookmarksBtn" class="eos-winform-btn" type="button">Xóa đã lưu</button>
+        </div>
+      </div>
+      <div class="eos-dialog-footer">
+        <button id="closeResetFooterBtn" class="eos-btn-finish eos-btn-finish-sm" type="button" autofocus>Đóng</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="data/tmdt.js"></script>
+  <script src="data/ite302c.js"></script>
+  <script src="data/subjects.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "name": "EOS Quiz Practice - FPTU Exam Simulator",
+  "short_name": "EOS Quiz",
+  "description": "Phần mềm ôn tập và thi thử trắc nghiệm mô phỏng giao diện NEW EOS Ver.2 (Multiple Choices).",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f3f4f6",
+  "theme_color": "#00684a",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
